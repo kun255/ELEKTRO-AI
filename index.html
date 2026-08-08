@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElektroAI — Asisten Cerdas Teknik Elektro</title>
+  <meta name="description" content="Asisten AI canggih untuk mahasiswa dan profesional Teknik Elektro. Kalkulator rangkaian, analisis sinyal, simulator logika digital, dan chatbot teknik elektro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animated">
+    <div class="circuit-lines"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- Header / Nav -->
+  <header class="header" id="header">
+    <nav class="nav-container">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L20 8H16V12L22 10L26 14L22 18L16 16V20H20L14 26L8 20H12V16L6 18L2 14L6 10L12 12V8H8L14 2Z" fill="url(#logoGrad)" stroke="rgba(167,139,250,0.3)" stroke-width="0.5"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="2" y1="2" x2="26" y2="26">
+                <stop offset="0%" stop-color="#a78bfa"/>
+                <stop offset="100%" stop-color="#60a5fa"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">ElektroAI</span>
+        <span class="logo-badge">BETA</span>
+      </div>
+      <div class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="chatbot" id="navChat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          AI Chat
+        </button>
+        <button class="nav-tab" data-tab="calculator" id="navCalc">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+          Kalkulator
+        </button>
+        <button class="nav-tab" data-tab="logic" id="navLogic">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Logika Digital
+        </button>
+        <button class="nav-tab" data-tab="signal" id="navSignal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Sinyal
+        </button>
+        <button class="nav-tab" data-tab="components" id="navComponents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 1.41 13.21M3.52 4.93A10 10 0 0 0 2.11 18.14"/><path d="M12 2v2m0 16v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M2 12h2m16 0h2M6.34 17.66l-1.42 1.42m14.14-14.14L17.66 6.34"/></svg>
+          Komponen
+        </button>
+      </div>
+      <div class="nav-right">
+        <div class="creator-badge">
+          <span class="creator-label">by</span>
+          <span class="creator-name">KUN</span>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="status-dot"></div>
+        <span class="status-text">Online</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ===== CHATBOT TAB ===== -->
+    <section class="tab-content active" id="tab-chatbot">
+      <div class="chat-layout">
+        <div class="chat-sidebar">
+          <div class="sidebar-title">Topik Populer</div>
+          <div class="quick-prompts">
+            <button class="quick-prompt-btn" onclick="sendQuickPrompt('Jelaskan Hukum Ohm secara detail')">⚡ Hukum Ohm</button>
+            <button class="quick-prompt-btn" onclick="sendQuickPrompt('Apa itu Teorema Thevenin dan Norton?')">🔌 Teorema Thevenin</button>
+            <button class="quick-prompt-btn" onclick="sendQuickPrompt('Jelaskan cara kerja transistor BJT')">📡 Transistor BJT</button>
+            <button class="quick-prompt-btn" onclick="sendQuickPrompt('Apa perbedaan AC dan DC?')">🌀 AC vs DC</button>
+            <button class="quick-prompt-btn" onclick="sendQuickPrompt('Jelaskan tentang kapasitor dan induktor')">🔋 Kapasitor & Induktor</button>
+            <button class="quick-prompt-btn" onclick="sendQuickPrompt('Bagaimana cara membaca kode warna resistor?')">🎨 Kode Warna Resistor</button>
+            <button class="quick-prompt-btn" onclick="sendQuickPrompt('Jelaskan tentang Hukum Kirchhoff KVL dan KCL')">📐 Hukum Kirchhoff</button>
+            <button class="quick-prompt-btn" onclick="sendQuickPrompt('Apa itu Op-Amp dan kegunaannya?')">🔬 Op-Amp</button>
+            <button class="quick-prompt-btn" onclick="sendQuickPrompt('Jelaskan tentang rangkaian RLC')">🌊 Rangkaian RLC</button>
+            <button class="quick-prompt-btn" onclick="sendQuickPrompt('Apa itu MOSFET dan bagaimana cara kerjanya?')">💡 MOSFET</button>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-title">Riwayat Chat</div>
+          <div class="chat-history" id="chatHistory"></div>
+        </div>
+        <div class="chat-main">
+          <div class="chat-messages" id="chatMessages">
+            <div class="welcome-msg">
+              <div class="welcome-icon">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                  <path d="M24 4L36 16H28V22L40 18L46 24L40 30L28 26V32H36L24 44L12 32H20V26L8 30L2 24L8 18L20 22V16H12L24 4Z" fill="url(#wGrad)" stroke="rgba(167,139,250,0.3)" stroke-width="0.5"/>
+                  <defs><linearGradient id="wGrad" x1="2" y1="4" x2="46" y2="44"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient></defs>
+                </svg>
+              </div>
+              <h2>Selamat Datang di ElektroAI!</h2>
+              <p>Saya adalah asisten AI khusus Teknik Elektro. Tanyakan apapun tentang rangkaian listrik, komponen elektronik, teori sinyal, logika digital, dan lebih banyak lagi!</p>
+              <div class="welcome-tags">
+                <span class="tag">Rangkaian Listrik</span>
+                <span class="tag">Elektronika</span>
+                <span class="tag">Sinyal & Sistem</span>
+                <span class="tag">Digital</span>
+                <span class="tag">Elektromagnetik</span>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-area" id="chatInputArea">
+            <!-- File Preview Strip -->
+            <div class="file-preview-strip" id="filePreviewStrip"></div>
+            <!-- Drag Drop Overlay -->
+            <div class="drag-drop-overlay" id="dragDropOverlay">
+              <div class="drag-drop-inner">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Lepaskan file di sini</span>
+              </div>
+            </div>
+            <div class="chat-input-wrapper">
+              <!-- Hidden file input -->
+              <input type="file" id="fileUploadInput" multiple accept="image/*,.pdf,.txt,.csv" style="display:none" onchange="handleFileSelect(event)"/>
+              <!-- Upload button -->
+              <button class="upload-btn" id="uploadBtn" onclick="document.getElementById('fileUploadInput').click()" title="Upload foto/file">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <textarea class="chat-input" id="chatInput" placeholder="Tanyakan sesuatu atau upload foto rangkaian..." rows="1" onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
+              <div class="chat-actions">
+                <button class="clear-chat-btn" onclick="clearChat()" title="Bersihkan chat">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                </button>
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="chat-hint">Tekan <kbd>Enter</kbd> untuk kirim • <kbd>Shift+Enter</kbd> baris baru • <kbd>📎</kbd> upload foto/file rangkaian</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KALKULATOR TAB ===== -->
+    <section class="tab-content" id="tab-calculator">
+      <div class="page-header">
+        <h1>Kalkulator Teknik Elektro</h1>
+        <p>Hitung nilai rangkaian, daya, dan energi listrik secara akurat</p>
+      </div>
+      <div class="calc-grid">
+        <!-- Ohm's Law -->
+        <div class="calc-card" id="ohmCard">
+          <div class="calc-card-header">
+            <div class="calc-icon" style="background: linear-gradient(135deg, #a78bfa, #7c3aed);">⚡</div>
+            <h3>Hukum Ohm</h3>
+            <p>V = I × R</p>
+          </div>
+          <div class="calc-body">
+            <div class="calc-mode-selector">
+              <button class="mode-btn active" onclick="setOhmMode('V', this)">Cari V</button>
+              <button class="mode-btn" onclick="setOhmMode('I', this)">Cari I</button>
+              <button class="mode-btn" onclick="setOhmMode('R', this)">Cari R</button>
+            </div>
+            <div id="ohmInputs">
+              <div class="input-group">
+                <label>Arus (I) <span class="unit">Ampere</span></label>
+                <input type="number" id="ohmI" placeholder="e.g. 2" class="calc-input" oninput="calcOhm()"/>
+              </div>
+              <div class="input-group">
+                <label>Hambatan (R) <span class="unit">Ohm (Ω)</span></label>
+                <input type="number" id="ohmR" placeholder="e.g. 10" class="calc-input" oninput="calcOhm()"/>
+              </div>
+            </div>
+            <div class="calc-result" id="ohmResult">
+              <span class="result-label">Tegangan (V)</span>
+              <span class="result-value" id="ohmResultVal">—</span>
+              <span class="result-unit">Volt</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Power Calculator -->
+        <div class="calc-card" id="powerCard">
+          <div class="calc-card-header">
+            <div class="calc-icon" style="background: linear-gradient(135deg, #60a5fa, #2563eb);">🔋</div>
+            <h3>Kalkulator Daya</h3>
+            <p>P = V × I = I²R = V²/R</p>
+          </div>
+          <div class="calc-body">
+            <div class="calc-mode-selector">
+              <button class="mode-btn active" onclick="setPowerMode('VI', this)">V & I</button>
+              <button class="mode-btn" onclick="setPowerMode('IR', this)">I & R</button>
+              <button class="mode-btn" onclick="setPowerMode('VR', this)">V & R</button>
+            </div>
+            <div id="powerInputs">
+              <div class="input-group">
+                <label>Tegangan (V) <span class="unit">Volt</span></label>
+                <input type="number" id="powerV" placeholder="e.g. 220" class="calc-input" oninput="calcPower()"/>
+              </div>
+              <div class="input-group">
+                <label>Arus (I) <span class="unit">Ampere</span></label>
+                <input type="number" id="powerI" placeholder="e.g. 5" class="calc-input" oninput="calcPower()"/>
+              </div>
+            </div>
+            <div class="calc-result" id="powerResult">
+              <span class="result-label">Daya (P)</span>
+              <span class="result-value" id="powerResultVal">—</span>
+              <span class="result-unit">Watt</span>
+            </div>
+            <div class="extra-result" id="powerExtra"></div>
+          </div>
+        </div>
+
+        <!-- Series/Parallel Resistor -->
+        <div class="calc-card wide-card" id="resistorCard">
+          <div class="calc-card-header">
+            <div class="calc-icon" style="background: linear-gradient(135deg, #f472b6, #ec4899);">🔌</div>
+            <h3>Resistor Seri & Paralel</h3>
+            <p>Hitung nilai resistor gabungan</p>
+          </div>
+          <div class="calc-body">
+            <div class="calc-mode-selector">
+              <button class="mode-btn active" onclick="setResistorMode('series', this)">Seri</button>
+              <button class="mode-btn" onclick="setResistorMode('parallel', this)">Paralel</button>
+            </div>
+            <div class="resistor-inputs" id="resistorInputs">
+              <div class="resistor-row">
+                <input type="number" class="calc-input resistor-val" placeholder="R1 (Ω)" oninput="calcResistor()"/>
+                <input type="number" class="calc-input resistor-val" placeholder="R2 (Ω)" oninput="calcResistor()"/>
+                <input type="number" class="calc-input resistor-val" placeholder="R3 (Ω)" oninput="calcResistor()"/>
+                <input type="number" class="calc-input resistor-val" placeholder="R4 (Ω)" oninput="calcResistor()"/>
+              </div>
+            </div>
+            <button class="add-resistor-btn" onclick="addResistor()">+ Tambah Resistor</button>
+            <div class="calc-result">
+              <span class="result-label">Resistansi Total</span>
+              <span class="result-value" id="resistorResultVal">—</span>
+              <span class="result-unit">Ω</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capacitor -->
+        <div class="calc-card" id="capCard">
+          <div class="calc-card-header">
+            <div class="calc-icon" style="background: linear-gradient(135deg, #34d399, #059669);">🌊</div>
+            <h3>Reaktansi Kapasitor</h3>
+            <p>Xc = 1/(2πfC)</p>
+          </div>
+          <div class="calc-body">
+            <div class="input-group">
+              <label>Frekuensi (f) <span class="unit">Hz</span></label>
+              <input type="number" id="capF" placeholder="e.g. 50" class="calc-input" oninput="calcCapacitor()"/>
+            </div>
+            <div class="input-group">
+              <label>Kapasitansi (C) <span class="unit">µF</span></label>
+              <input type="number" id="capC" placeholder="e.g. 100" class="calc-input" oninput="calcCapacitor()"/>
+            </div>
+            <div class="calc-result">
+              <span class="result-label">Reaktansi (Xc)</span>
+              <span class="result-value" id="capResult">—</span>
+              <span class="result-unit">Ω</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inductor -->
+        <div class="calc-card" id="indCard">
+          <div class="calc-card-header">
+            <div class="calc-icon" style="background: linear-gradient(135deg, #fb923c, #ea580c);">🔁</div>
+            <h3>Reaktansi Induktor</h3>
+            <p>XL = 2πfL</p>
+          </div>
+          <div class="calc-body">
+            <div class="input-group">
+              <label>Frekuensi (f) <span class="unit">Hz</span></label>
+              <input type="number" id="indF" placeholder="e.g. 50" class="calc-input" oninput="calcInductor()"/>
+            </div>
+            <div class="input-group">
+              <label>Induktansi (L) <span class="unit">mH</span></label>
+              <input type="number" id="indL" placeholder="e.g. 100" class="calc-input" oninput="calcInductor()"/>
+            </div>
+            <div class="calc-result">
+              <span class="result-label">Reaktansi (XL)</span>
+              <span class="result-value" id="indResult">—</span>
+              <span class="result-unit">Ω</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Energy Calculator -->
+        <div class="calc-card" id="energyCard">
+          <div class="calc-card-header">
+            <div class="calc-icon" style="background: linear-gradient(135deg, #fbbf24, #d97706);">⚡</div>
+            <h3>Energi Listrik</h3>
+            <p>E = P × t</p>
+          </div>
+          <div class="calc-body">
+            <div class="input-group">
+              <label>Daya (P) <span class="unit">Watt</span></label>
+              <input type="number" id="energyP" placeholder="e.g. 1000" class="calc-input" oninput="calcEnergy()"/>
+            </div>
+            <div class="input-group">
+              <label>Waktu (t) <span class="unit">Jam</span></label>
+              <input type="number" id="energyT" placeholder="e.g. 8" class="calc-input" oninput="calcEnergy()"/>
+            </div>
+            <div class="calc-result">
+              <span class="result-label">Energi</span>
+              <span class="result-value" id="energyResult">—</span>
+              <span class="result-unit">kWh</span>
+            </div>
+            <div class="extra-result" id="energyExtra"></div>
+          </div>
+        </div>
+
+        <!-- Resistor Color Code -->
+        <div class="calc-card wide-card" id="colorCard">
+          <div class="calc-card-header">
+            <div class="calc-icon" style="background: linear-gradient(135deg, #a78bfa, #60a5fa);">🎨</div>
+            <h3>Kode Warna Resistor</h3>
+            <p>Decode kode warna 4 & 5 pita</p>
+          </div>
+          <div class="calc-body">
+            <div class="color-bands-container">
+              <div class="color-band-select">
+                <label>Pita 1</label>
+                <select id="band1" class="color-select" onchange="calcColorCode()">
+                  <option value="-1">—</option>
+                  <option value="0" style="background:#000;color:#fff">Hitam (0)</option>
+                  <option value="1" style="background:#8B4513;color:#fff">Coklat (1)</option>
+                  <option value="2" style="background:#f00;color:#fff">Merah (2)</option>
+                  <option value="3" style="background:#ff8c00;color:#fff">Oranye (3)</option>
+                  <option value="4" style="background:#ff0;color:#000">Kuning (4)</option>
+                  <option value="5" style="background:#008000;color:#fff">Hijau (5)</option>
+                  <option value="6" style="background:#00f;color:#fff">Biru (6)</option>
+                  <option value="7" style="background:#9400d3;color:#fff">Ungu (7)</option>
+                  <option value="8" style="background:#888;color:#fff">Abu-abu (8)</option>
+                  <option value="9" style="background:#fff;color:#000;border:1px solid #ccc">Putih (9)</option>
+                </select>
+              </div>
+              <div class="color-band-select">
+                <label>Pita 2</label>
+                <select id="band2" class="color-select" onchange="calcColorCode()">
+                  <option value="-1">—</option>
+                  <option value="0" style="background:#000;color:#fff">Hitam (0)</option>
+                  <option value="1" style="background:#8B4513;color:#fff">Coklat (1)</option>
+                  <option value="2" style="background:#f00;color:#fff">Merah (2)</option>
+                  <option value="3" style="background:#ff8c00;color:#fff">Oranye (3)</option>
+                  <option value="4" style="background:#ff0;color:#000">Kuning (4)</option>
+                  <option value="5" style="background:#008000;color:#fff">Hijau (5)</option>
+                  <option value="6" style="background:#00f;color:#fff">Biru (6)</option>
+                  <option value="7" style="background:#9400d3;color:#fff">Ungu (7)</option>
+                  <option value="8" style="background:#888;color:#fff">Abu-abu (8)</option>
+                  <option value="9" style="background:#fff;color:#000;border:1px solid #ccc">Putih (9)</option>
+                </select>
+              </div>
+              <div class="color-band-select">
+                <label>Pita 3 (Multiplier)</label>
+                <select id="band3" class="color-select" onchange="calcColorCode()">
+                  <option value="-1">—</option>
+                  <option value="1">Hitam (×1)</option>
+                  <option value="10">Coklat (×10)</option>
+                  <option value="100">Merah (×100)</option>
+                  <option value="1000">Oranye (×1K)</option>
+                  <option value="10000">Kuning (×10K)</option>
+                  <option value="100000">Hijau (×100K)</option>
+                  <option value="1000000">Biru (×1M)</option>
+                  <option value="0.1">Emas (×0.1)</option>
+                  <option value="0.01">Perak (×0.01)</option>
+                </select>
+              </div>
+              <div class="color-band-select">
+                <label>Pita 4 (Toleransi)</label>
+                <select id="band4" class="color-select" onchange="calcColorCode()">
+                  <option value="20">— (±20%)</option>
+                  <option value="1">Coklat (±1%)</option>
+                  <option value="2">Merah (±2%)</option>
+                  <option value="0.5">Hijau (±0.5%)</option>
+                  <option value="0.25">Biru (±0.25%)</option>
+                  <option value="0.1">Ungu (±0.1%)</option>
+                  <option value="5">Emas (±5%)</option>
+                  <option value="10">Perak (±10%)</option>
+                </select>
+              </div>
+            </div>
+            <div class="color-preview" id="colorPreview">
+              <div class="resistor-visual" id="resistorVisual">
+                <div class="res-body">
+                  <div class="res-band" id="rb1"></div>
+                  <div class="res-band" id="rb2"></div>
+                  <div class="res-band" id="rb3"></div>
+                  <div class="res-band tolerance-band" id="rb4"></div>
+                </div>
+              </div>
+            </div>
+            <div class="calc-result">
+              <span class="result-label">Nilai Resistor</span>
+              <span class="result-value" id="colorResult">—</span>
+              <span class="result-unit" id="colorUnit">Ω</span>
+            </div>
+            <div class="extra-result" id="colorExtra"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== LOGIKA DIGITAL TAB ===== -->
+    <section class="tab-content" id="tab-logic">
+      <div class="page-header">
+        <h1>Simulator Logika Digital</h1>
+        <p>Simulasikan gerbang logika dan buat tabel kebenaran</p>
+      </div>
+      <div class="logic-container">
+        <div class="logic-gates-panel">
+          <h3>Pilih Gerbang Logika</h3>
+          <div class="gates-grid">
+            <button class="gate-btn active" onclick="selectGate('AND', this)" id="gateAND">AND</button>
+            <button class="gate-btn" onclick="selectGate('OR', this)" id="gateOR">OR</button>
+            <button class="gate-btn" onclick="selectGate('NOT', this)" id="gateNOT">NOT</button>
+            <button class="gate-btn" onclick="selectGate('NAND', this)" id="gateNAND">NAND</button>
+            <button class="gate-btn" onclick="selectGate('NOR', this)" id="gateNOR">NOR</button>
+            <button class="gate-btn" onclick="selectGate('XOR', this)" id="gateXOR">XOR</button>
+            <button class="gate-btn" onclick="selectGate('XNOR', this)" id="gateXNOR">XNOR</button>
+          </div>
+          <div class="gate-info" id="gateInfo">
+            <div class="gate-symbol" id="gateSymbol">
+              <svg width="120" height="80" viewBox="0 0 120 80" id="gateSVG"></svg>
+            </div>
+            <div class="gate-description" id="gateDescription"></div>
+          </div>
+        </div>
+        <div class="logic-simulator">
+          <div class="logic-inputs" id="logicInputs">
+            <h3>Input</h3>
+          </div>
+          <div class="logic-output">
+            <h3>Output</h3>
+            <div class="output-display" id="logicOutput">
+              <div class="output-circle" id="outputCircle">
+                <span id="outputVal">?</span>
+              </div>
+              <div class="output-label" id="outputLabel">Pilih gerbang dan atur input</div>
+            </div>
+          </div>
+        </div>
+        <div class="truth-table-panel">
+          <h3>Tabel Kebenaran</h3>
+          <div class="truth-table-container" id="truthTableContainer"></div>
+        </div>
+      </div>
+      <div class="logic-expression-section">
+        <h3>Evaluasi Ekspresi Boolean</h3>
+        <div class="expression-input-row">
+          <input type="text" id="boolExpr" class="calc-input" placeholder="Contoh: (A AND B) OR (NOT C)" style="flex:1"/>
+          <div class="bool-var-inputs" id="boolVarInputs"></div>
+          <button class="eval-btn" onclick="evalExpression()">Evaluasi</button>
+        </div>
+        <div class="expression-result" id="expressionResult"></div>
+        <div class="expression-guide">
+          <span class="guide-tag">AND</span>
+          <span class="guide-tag">OR</span>
+          <span class="guide-tag">NOT</span>
+          <span class="guide-tag">NAND</span>
+          <span class="guide-tag">NOR</span>
+          <span class="guide-tag">XOR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SINYAL TAB ===== -->
+    <section class="tab-content" id="tab-signal">
+      <div class="page-header">
+        <h1>Analisis Sinyal & Gelombang</h1>
+        <p>Visualisasikan dan analisis berbagai jenis sinyal</p>
+      </div>
+      <div class="signal-container">
+        <div class="signal-controls">
+          <div class="signal-type-selector">
+            <h3>Jenis Gelombang</h3>
+            <div class="wave-types">
+              <button class="wave-btn active" onclick="setWave('sine', this)" id="waveSine">🌊 Sinus</button>
+              <button class="wave-btn" onclick="setWave('square', this)" id="waveSquare">⬛ Kotak</button>
+              <button class="wave-btn" onclick="setWave('triangle', this)" id="waveTriangle">🔺 Segitiga</button>
+              <button class="wave-btn" onclick="setWave('sawtooth', this)" id="waveSawtooth">📐 Gigi Gergaji</button>
+            </div>
+          </div>
+          <div class="signal-params">
+            <div class="param-group">
+              <label>Amplitudo (A)</label>
+              <input type="range" id="amplitude" min="0.1" max="1" step="0.05" value="0.8" oninput="updateSignal()"/>
+              <span class="param-val" id="ampVal">0.8</span>
+            </div>
+            <div class="param-group">
+              <label>Frekuensi (f) Hz</label>
+              <input type="range" id="frequency" min="0.5" max="5" step="0.5" value="1" oninput="updateSignal()"/>
+              <span class="param-val" id="freqVal">1</span>
+            </div>
+            <div class="param-group">
+              <label>Phase (φ) °</label>
+              <input type="range" id="phase" min="0" max="360" step="5" value="0" oninput="updateSignal()"/>
+              <span class="param-val" id="phaseVal">0</span>
+            </div>
+            <div class="param-group">
+              <label>DC Offset</label>
+              <input type="range" id="dcOffset" min="-0.5" max="0.5" step="0.05" value="0" oninput="updateSignal()"/>
+              <span class="param-val" id="dcVal">0</span>
+            </div>
+          </div>
+          <div class="signal-info-panel" id="signalInfoPanel">
+            <div class="sig-info-item">
+              <span class="sig-info-label">Periode (T)</span>
+              <span class="sig-info-val" id="sigPeriod">1.00 s</span>
+            </div>
+            <div class="sig-info-item">
+              <span class="sig-info-label">Frekuensi Angular (ω)</span>
+              <span class="sig-info-val" id="sigOmega">6.28 rad/s</span>
+            </div>
+            <div class="sig-info-item">
+              <span class="sig-info-label">Nilai RMS</span>
+              <span class="sig-info-val" id="sigRMS">0.566</span>
+            </div>
+            <div class="sig-info-item">
+              <span class="sig-info-label">Peak-to-Peak</span>
+              <span class="sig-info-val" id="sigPP">1.60</span>
+            </div>
+          </div>
+        </div>
+        <div class="signal-canvas-area">
+          <canvas id="signalCanvas" width="700" height="380"></canvas>
+          <div class="canvas-labels">
+            <span class="canvas-label-y">Amplitudo</span>
+            <span class="canvas-label-x">Waktu (s)</span>
+          </div>
+          <div class="canvas-legend">
+            <div class="legend-item">
+              <span class="legend-color" style="background:linear-gradient(90deg,#a78bfa,#60a5fa)"></span>
+              <span>Sinyal</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background:rgba(167,139,250,0.3)"></span>
+              <span>Grid</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KOMPONEN TAB ===== -->
+    <section class="tab-content" id="tab-components">
+      <div class="page-header">
+        <h1>Ensiklopedia Komponen Elektronik</h1>
+        <p>Pelajari cara kerja, simbol, dan aplikasi komponen elektronik</p>
+      </div>
+      <div class="comp-search-bar">
+        <input type="text" id="compSearch" placeholder="Cari komponen..." class="comp-search-input" oninput="filterComponents()"/>
+        <div class="comp-filter-tags" id="compFilterTags">
+          <button class="filter-tag active" onclick="filterByCategory('all', this)">Semua</button>
+          <button class="filter-tag" onclick="filterByCategory('pasif', this)">Pasif</button>
+          <button class="filter-tag" onclick="filterByCategory('aktif', this)">Aktif</button>
+          <button class="filter-tag" onclick="filterByCategory('sumber', this)">Sumber</button>
+          <button class="filter-tag" onclick="filterByCategory('ic', this)">IC & Chip</button>
+        </div>
+      </div>
+      <div class="components-grid" id="componentsGrid"></div>
+      <div class="component-detail-modal" id="compModal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content" id="modalContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L20 8H16V12L22 10L26 14L22 18L16 16V20H20L14 26L8 20H12V16L6 18L2 14L6 10L12 12V8H8L14 2Z" fill="url(#footerGrad)"/>
+            <defs><linearGradient id="footerGrad" x1="2" y1="2" x2="26" y2="26"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient></defs>
+          </svg>
+          <span>ElektroAI</span>
+        </div>
+        <span class="footer-desc">Asisten Cerdas Teknik Elektro</span>
+      </div>
+      <div class="footer-center">
+        <span class="footer-made">Dibuat dengan</span>
+        <span class="footer-heart">❤️</span>
+        <span class="footer-made">oleh</span>
+        <span class="footer-creator">KUN</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-copy">© 2026 KUN · Teknik Elektro</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
